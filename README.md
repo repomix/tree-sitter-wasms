@@ -19,7 +19,7 @@ npm install @repomix/tree-sitter-wasms
 ## Usage
 
 ```ts
-import treeSitterRust from "@repomix/tree-sitter-wasms/out/tree-sitter-rust.wasm"
+import treeSitterRust from "@repomix/tree-sitter-wasms/out/tree-sitter-rust.wasm";
 parser.setLanguage(treeSitterCpp);
 ```
 

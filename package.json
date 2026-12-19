@@ -19,10 +19,10 @@
 		"pinact-check": "pinact run --check"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.3.4",
+		"@biomejs/biome": "^2.6.11",
 		"@types/node": "^24.10.0",
-		"@typescript/native-preview": "^7.0.0-dev.20251108.1",
-		"oxlint": "^1.26.0",
+		"@typescript/native-preview": "^7.0.0-dev.20260707.2",
+		"oxlint": "^1.97.0",
 		"tree-sitter-c": "^0.24.1",
 		"tree-sitter-c-sharp": "^0.23.1",
 		"tree-sitter-cli": "^0.26.3",
@@ -41,7 +41,7 @@
 		"tree-sitter-swift": "^0.7.1",
 		"tree-sitter-typescript": "^0.23.2",
 		"tree-sitter-vue": "https://github.com/tree-sitter-grammars/tree-sitter-vue#22bdfa6c9fc0f5ffa44c6e938ec46869ac8a99ff",
-		"tsx": "^4.21.0",
+		"tsx": "^4.23.16",
 		"typescript": "^5.9.3"
 	},
 	"files": [
