@@ -9,6 +9,7 @@ The supported languages are defined in `package.json` as `devDependencies` start
 ## Commands
 
 ### Build
+
 ```bash
 # Build a specific language (required argument)
 npm run build <language>
@@ -22,6 +23,7 @@ npm run build typescript
 The build script accepts either short names (`javascript`) or full package names (`tree-sitter-javascript`).
 
 ### Lint
+
 ```bash
 npm run lint              # Run all linters (biome, oxlint, tsgo)
 npm run lint-biome        # Biome formatter/linter with auto-fix
@@ -72,6 +74,7 @@ This parallel approach significantly reduces build time compared to sequential b
 ### npm Configuration
 
 The project uses npm with special configuration in [.npmrc](.npmrc):
+
 - `ignore-scripts=true`: Prevents native module builds (only WASM needed)
 - `legacy-peer-deps=true`: Resolves tree-sitter version conflicts between packages
 
