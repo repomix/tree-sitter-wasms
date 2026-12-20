@@ -42,7 +42,7 @@
 		"tree-sitter-typescript": "^0.23.2",
 		"tree-sitter-vue": "https://github.com/tree-sitter-grammars/tree-sitter-vue#22bdfa6c9fc0f5ffa44c6e938ec46869ac8a99ff",
 		"tsx": "^4.23.16",
-		"typescript": "^5.9.3"
+		"typescript": "^7.0.2"
 	},
 	"files": [
 		"/out"
