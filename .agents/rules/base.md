@@ -74,7 +74,9 @@ GitHub Actions workflows ([.github/workflows/](.github/workflows/)) share a buil
 3. **CI**: Downloads all artifacts and runs `npm test`.
 4. **Publishing**: Packs the artifacts and tests the unpacked tarball. Only the publish job has OIDC access. It verifies the tarball SHA-256 before publishing.
 
-This parallel approach significantly reduces build time compared to sequential builds.
+CI, autofix, Pinact and CodeQL run on Blacksmith (4 vCPUs, Ubuntu 26.04). Only `ci.yml` passes the Blacksmith runner to `build.yml`.
+
+All release jobs in `build-and-publish.yml` stay on GitHub-hosted runners, including the shared build jobs that default to `ubuntu-latest`. npm rejected provenance from a self-hosted Blacksmith runner during a previous release (see [#10](https://github.com/repomix/tree-sitter-wasms/pull/10)).
 
 ### npm Configuration
 
