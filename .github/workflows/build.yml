@@ -1,12 +1,17 @@
 name: Build parsers
-on: workflow_call
+on:
+  workflow_call:
+    inputs:
+      runner:
+        type: string
+        default: ubuntu-latest
 
 permissions:
   contents: read
 
 jobs:
   setup:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner }}
     outputs:
       languages: ${{ steps.set-matrix.outputs.languages }}
     steps:
@@ -19,7 +24,7 @@ jobs:
           echo "languages=$languages" >> "$GITHUB_OUTPUT"
 
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner }}
     needs: setup
     strategy:
       fail-fast: false

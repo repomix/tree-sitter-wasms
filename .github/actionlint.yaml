@@ -3,6 +3,7 @@
 
 self-hosted-runner:
   labels:
+    - blacksmith-4vcpu-ubuntu-2604
     # GitHub-hosted Ubuntu 26.04 runners are not yet in actionlint's built-in
     # label list (rhysd/actionlint#682). Declare them here until upstream
     # catches up, then remove this block.
