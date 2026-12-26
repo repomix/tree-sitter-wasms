@@ -11,6 +11,7 @@
 	},
 	"scripts": {
 		"build": "tsx build.ts",
+		"test": "node --test parsers.test.ts",
 		"lint": "node --run lint-biome && node --run lint-oxlint && node --run lint-ts",
 		"lint-biome": "biome check --write",
 		"lint-oxlint": "oxlint --fix",
@@ -44,7 +45,8 @@
 		"tree-sitter-typescript": "^0.23.2",
 		"tree-sitter-vue": "https://github.com/tree-sitter-grammars/tree-sitter-vue#22bdfa6c9fc0f5ffa44c6e938ec46869ac8a99ff",
 		"tsx": "^4.23.16",
-		"typescript": "^7.1.2"
+		"typescript": "^7.1.2",
+		"web-tree-sitter": "^0.27.3"
 	},
 	"files": [
 		"/out"
