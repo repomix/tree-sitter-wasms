@@ -60,6 +60,15 @@ const languages = Object.keys(manifest.devDependencies)
 
 const filename = (language: string) => `tree-sitter-${language}.wasm`;
 
+test("every snippet has a grammar in package.json", () => {
+	for (const language of Object.keys(snippets)) {
+		assert.ok(
+			languages.includes(language),
+			`${language} has a snippet but no grammar in package.json`,
+		);
+	}
+});
+
 test("no unexpected WASM files", () => {
 	const expected = new Set(languages.map(filename));
 	for (const file of readdirSync(dir, { recursive: true, encoding: "utf8" })) {
