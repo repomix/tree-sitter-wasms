@@ -22,6 +22,10 @@ npm run build typescript
 
 The build script accepts either short names (`javascript`) or full package names (`tree-sitter-javascript`).
 
+### Test
+
+After `npm ci`, run `npm rebuild tree-sitter-cli --ignore-scripts=false` and build every language before running `npm test`. The tests load each parser from `out/` with web-tree-sitter and check the syntax tree for a language-specific snippet. Add a snippet to `parsers.test.ts` for every new parser. Set `WASM_DIR` to test another directory, such as `package/out` after extracting the npm tarball.
+
 ### Lint
 
 ```bash
@@ -63,11 +67,12 @@ Languages are handled differently based on their source:
 
 ### CI/CD Architecture
 
-GitHub Actions workflows ([.github/workflows/](.github/workflows/)) use a matrix strategy:
+GitHub Actions workflows ([.github/workflows/](.github/workflows/)) share a build matrix in `build.yml`:
 
 1. **Setup job**: Extracts language list from `package.json` dynamically
 2. **Build job**: Runs in parallel for each language, uploads WASM artifacts
-3. **Verify/Publish job**: Downloads all artifacts and publishes to npm
+3. **CI**: Downloads all artifacts and runs `npm test`.
+4. **Publishing**: Packs the artifacts and tests the unpacked tarball. Only the publish job has OIDC access. It verifies the tarball SHA-256 before publishing.
 
 This parallel approach significantly reduces build time compared to sequential builds.
 
