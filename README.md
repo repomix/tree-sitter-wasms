@@ -18,9 +18,23 @@ npm install @repomix/tree-sitter-wasms
 
 ## Usage
 
-```ts
-import treeSitterRust from "@repomix/tree-sitter-wasms/out/tree-sitter-rust.wasm";
-parser.setLanguage(treeSitterCpp);
+Install `web-tree-sitter` alongside this package (`npm install web-tree-sitter`). In a Node.js ES module, resolve the parser file and load it by path.
+
+```js
+import { fileURLToPath } from "node:url";
+import { Language, Parser } from "web-tree-sitter";
+
+await Parser.init();
+const rustPath = fileURLToPath(
+	import.meta.resolve("@repomix/tree-sitter-wasms/out/tree-sitter-rust.wasm"),
+);
+const parser = new Parser();
+parser.setLanguage(await Language.load(rustPath));
+
+const tree = parser.parse('fn main() { println!("Hello!"); }');
+console.log(tree.rootNode.firstNamedChild.type); // function_item
+tree.delete();
+parser.delete();
 ```
 
 ## Supported Languages
