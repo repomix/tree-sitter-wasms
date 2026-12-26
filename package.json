@@ -22,10 +22,10 @@
 		"@biomejs/biome": "^2.6.11",
 		"@types/node": "^26.6.12",
 		"@typescript/native-preview": "^7.0.0-dev.20260707.2",
-		"oxlint": "^1.97.0",
+		"oxlint": "^1.98.0",
 		"tree-sitter-c": "^0.24.1",
-		"tree-sitter-c-sharp": "^0.24.0",
-		"tree-sitter-cli": "^0.27.2",
+		"tree-sitter-c-sharp": "^0.25.0",
+		"tree-sitter-cli": "^0.27.3",
 		"tree-sitter-cpp": "^0.23.4",
 		"tree-sitter-css": "^0.25.0",
 		"tree-sitter-dart": "github:UserNobody14/tree-sitter-dart",
@@ -44,7 +44,7 @@
 		"tree-sitter-typescript": "^0.23.2",
 		"tree-sitter-vue": "https://github.com/tree-sitter-grammars/tree-sitter-vue#22bdfa6c9fc0f5ffa44c6e938ec46869ac8a99ff",
 		"tsx": "^4.23.16",
-		"typescript": "^7.0.2"
+		"typescript": "^7.1.2"
 	},
 	"files": [
 		"/out"
