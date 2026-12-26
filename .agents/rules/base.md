@@ -29,7 +29,7 @@ After `npm ci`, run `npm rebuild tree-sitter-cli --ignore-scripts=false` and bui
 ### Lint
 
 ```bash
-npm run lint              # Run all linters (biome, oxlint, tsgo)
+npm run lint              # Run all linters (biome, oxlint, tsc)
 npm run lint-biome        # Biome formatter/linter with auto-fix
 npm run lint-oxlint       # Oxlint with auto-fix
 npm run lint-ts           # TypeScript type checking only (no emit)
@@ -87,6 +87,6 @@ Some tree-sitter packages are installed from GitHub and have peer dependency con
 
 ## Node.js and TypeScript
 
-- **Node.js**: Version 24 (specified in workflows)
-- **TypeScript**: Configured for Node.js 24 with ES2024 target and `nodenext` module resolution
-- The build script uses ESM with tsx for execution
+- **Node.js**: Version 26.15.1 (specified in `.tool-versions`)
+- **TypeScript**: Version 7 for Node.js 26 with ES2024 target and `nodenext` module resolution
+- Node.js runs the ESM build script directly with `node build.ts <language>`.
