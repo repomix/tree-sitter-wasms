@@ -10,6 +10,7 @@
 		"access": "public"
 	},
 	"scripts": {
+		"install-swift-cli": "cd node_modules/tree-sitter-swift/node_modules/tree-sitter-cli && node -e \"require('node:https').globalAgent.keepAlive = false; require('./install.js')\"",
 		"build": "node build.ts",
 		"test": "node --test parsers.test.ts",
 		"lint": "node --run lint-biome && node --run lint-oxlint && node --run lint-ts",

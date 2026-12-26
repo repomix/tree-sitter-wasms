@@ -11,6 +11,12 @@ The supported languages are defined in `package.json` as `devDependencies` start
 ### Build
 
 ```bash
+# Install the root CLI after npm ci
+npm rebuild ./node_modules/tree-sitter-cli --ignore-scripts=false
+
+# Only Swift needs its own CLI for grammar generation
+npm run install-swift-cli
+
 # Build a specific language (required argument)
 npm run build <language>
 
@@ -24,7 +30,7 @@ The build script accepts either short names (`javascript`) or full package names
 
 ### Test
 
-After `npm ci`, run `npm rebuild tree-sitter-cli --ignore-scripts=false` and build every language before running `npm test`. The tests load each parser from `out/` with web-tree-sitter and check the syntax tree for a language-specific snippet. Add a snippet to `parsers.test.ts` for every new parser. Set `WASM_DIR` to test another directory, such as `package/out` after extracting the npm tarball.
+After `npm ci`, install both CLIs as shown above and build every language before running `npm test`. The tests load each parser from `out/` with web-tree-sitter and check the syntax tree for a language-specific snippet. Add a snippet to `parsers.test.ts` for every new parser. Set `WASM_DIR` to test another directory, such as `package/out` after extracting the npm tarball.
 
 ### Lint
 
