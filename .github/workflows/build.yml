@@ -43,8 +43,13 @@ jobs:
 
       - run: npm ci
 
-      - name: Rebuild tree-sitter-cli to install binary
-        run: npm rebuild tree-sitter-cli --ignore-scripts=false
+      - name: Install the root tree-sitter CLI
+        run: npm rebuild ./node_modules/tree-sitter-cli --ignore-scripts=false
+
+      # Swift generates its grammar with a nested CLI whose installer leaves an idle HTTPS connection open.
+      - name: Install Swift's tree-sitter CLI
+        if: matrix.language == 'swift'
+        run: npm run install-swift-cli
 
       - name: Build ${{ matrix.language }}
         env:
