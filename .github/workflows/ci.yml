@@ -39,6 +39,15 @@ jobs:
 
       - run: npm test
 
+      # A grammar that is too large aborts Node.js 24 but not the version above.
+      - name: Install Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - run: npm test
+
   lint-biome:
     name: Lint Biome
     runs-on: blacksmith-4vcpu-ubuntu-2604
