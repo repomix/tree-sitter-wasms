@@ -78,6 +78,20 @@ test("no unexpected WASM files", () => {
 });
 
 await Parser.init();
+
+// V8 optimizes the Swift lexer in the background after a few dozen characters.
+// On Node.js 24 a slightly larger lexer runs out of memory there and aborts the
+// process, which fails this file. See https://github.com/nodejs/node/issues/68104
+test("the Swift lexer survives V8's optimizing compiler", async (t) => {
+	const parser = new Parser();
+	t.after(() => parser.delete());
+	parser.setLanguage(await Language.load(join(dir, filename("swift"))));
+	const tree = parser.parse(`${snippets.swift[0]}\n`.repeat(100));
+	assert.ok(tree);
+	t.after(() => tree.delete());
+	assert.ok(!tree.rootNode.hasError);
+});
+
 for (const language of languages) {
 	test(language, async (t) => {
 		const snippet = snippets[language];

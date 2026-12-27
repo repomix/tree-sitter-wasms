@@ -77,7 +77,7 @@ GitHub Actions workflows ([.github/workflows/](.github/workflows/)) share a buil
 
 1. **Setup job**: Extracts language list from `package.json` dynamically
 2. **Build job**: Runs in parallel for each language, uploads WASM artifacts
-3. **CI**: Downloads all artifacts and runs `npm test`.
+3. **CI**: Downloads all artifacts and runs `npm test` on the Node.js version in `.tool-versions` and on Node.js 24, where a Swift lexer larger than the current one can abort the process.
 4. **Publishing**: Packs the artifacts and tests the unpacked tarball. Only the publish job has OIDC access. It verifies the tarball SHA-256 before publishing.
 
 CI, autofix, Pinact and CodeQL run on Blacksmith (4 vCPUs, Ubuntu 26.04). Only `ci.yml` passes the Blacksmith runner to `build.yml`.
