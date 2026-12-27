@@ -8,6 +8,11 @@
 	"labels": ["dependencies", "renovate"],
 	"packageRules": [
 		{
+			"description": "C# 0.25 hides declarations in #else and #elif branches from Repomix.",
+			"matchPackageNames": ["tree-sitter-c-sharp"],
+			"allowedVersions": "<0.25.0"
+		},
+		{
 			"matchDepTypes": ["peerDependencies"],
 			"enabled": false
 		}
