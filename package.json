@@ -41,7 +41,7 @@
 		"tree-sitter-ruby": "^0.23.1",
 		"tree-sitter-rust": "^0.24.0",
 		"tree-sitter-solidity": "github:JoranHonig/tree-sitter-solidity#4e938a46c7030dd001bc99e1ac0f0c750ac98254",
-		"tree-sitter-swift": "^0.7.1",
+		"tree-sitter-swift": "github:alex-pinkus/tree-sitter-swift#7b7909f2f6b9414be0958275f4c8e5d69c3bca43",
 		"tree-sitter-typescript": "^0.23.2",
 		"tree-sitter-vue": "https://github.com/tree-sitter-grammars/tree-sitter-vue#22bdfa6c9fc0f5ffa44c6e938ec46869ac8a99ff",
 		"typescript": "^7.1.2",
